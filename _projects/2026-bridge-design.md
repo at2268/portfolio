@@ -5,7 +5,7 @@ description: ENGRD2020 Portfolio Project
 technologies:
   - 
   - 
-featured: false   # change to true to always show this project on your home page
+featured: true   # change to true to always show this project on your home page
 image: /assets/images/function-graph.png
 imagealt: 
 ---
