@@ -47,11 +47,11 @@ For the truss configuration, I compared the maximum internal loads in two common
 
 ### Truss Proposal #1: Warren Truss
 
-![warren truss initial sketch](/assets/images/warren-truss-initial-sketch.png)
+![warren truss initial sketch](/portfolio/assets/images/warren-truss-initial-sketch.png)
 
 Since the bridge is required to hold a distributed load equivalent to a 30kN total vertical load, and there are two longitudinal trusses, each truss needs to hold a distributed load equivalent to 15kN total. When distributed over the 12m span, this can be represented as a 1.25 kN/m distributed load (as seen in blue) in the overall FBD.
 
-![overall fbd for warren truss initial](/assets/images/warren-truss-overall-fbd.png)
+![overall fbd for warren truss initial](/portfolio/assets/images/warren-truss-overall-fbd.png)
 
 | Reaction | Force (kN) |
 |------------|------------|
@@ -61,7 +61,7 @@ Since the bridge is required to hold a distributed load equivalent to a 30kN tot
 
 I used the method of joints to determine the internal load in each member. I represented the distributed vertical load by splitting the load on one member equally between its two pins. Due to the truss's symmetry, I was able to find the internal loads in all 15 members by solving for only 8 members.
 
-![pins fbds for warren truss initial](/assets/images/warren-truss-pins-fbds.png)
+![pins fbds for warren truss initial](/portfolio/assets/images/warren-truss-pins-fbds.png)
 
 | Member | Axial Load (kN) | Tense |
 |--------|-----------------|-------|
@@ -78,11 +78,11 @@ For this truss configuration, the maximum internal load in tension is 7.58 kN, a
 
 ### Truss Proposal #2: Pratt Truss
 
-![pratt truss initial sketch](/assets/images/pratt-truss-initial-sketch.png)
+![pratt truss initial sketch](/portfolio/assets/images/pratt-truss-initial-sketch.png)
 
 Again, I solved for the reactions at the supports and the internal loads.
 
-![pratt truss overall fbd](/assets/images/pratt-truss-overall-fbd.png)
+![pratt truss overall fbd](/portfolio/assets/images/pratt-truss-overall-fbd.png)
 
 | Reaction | Force (kN) |
 |------------|------------|
@@ -90,7 +90,7 @@ Again, I solved for the reactions at the supports and the internal loads.
 | F<sub>y</sub> | 7.5 |
 | L<sub>y</sub> | 7.5 |
 
-![pratt truss pins fbds](/assets/images/pratt-truss-pins-fbds.png)
+![pratt truss pins fbds](/portfolio/assets/images/pratt-truss-pins-fbds.png)
 
 | Member | Axial Load (kN) | Tense |
 |--------|-----------------|-------|
@@ -137,7 +137,7 @@ To calculate deflection, I used the Unit-Load Method (aka the Method of Virtual 
 
 First, I calculated the internal load in each member in the "real" truss.
 
-![steel real overall fbd](/assets/images/steel-real-overall.png)
+![steel real overall fbd](/portfolio/assets/images/steel-real-overall.png)
 
 | Reaction | Force (kN) |
 |------------|------------|
@@ -145,7 +145,7 @@ First, I calculated the internal load in each member in the "real" truss.
 | A<sub>y</sub> | 7.68 |
 | I<sub>y</sub> | 7.68 |
 
-![steel real pins fbds](/assets/images/steel-real-pins.png)
+![steel real pins fbds](/portfolio/assets/images/steel-real-pins.png)
 
 | Member | Axial Load (kN) | Tense |
 |--------|-----------------|-------|
@@ -160,7 +160,7 @@ First, I calculated the internal load in each member in the "real" truss.
 
 Then, I calculated the internal load in each member in the "virtual" truss, with a unit load applied at the pin at which I wanted to calculate the deflection. Shown below is my work to calculate the deflection at pin B. _From this step onwards, I used [trussanalysis.com](https://www.trussanalysis.com/free?trussType=WarrenBridgeTruss&zforces=0_0_0%2C1_0_0%2C2_0_0%2C3_0_0%2C4_0_1%2C5_0_0%2C6_0_0%2C7_0_0%2C8_0_0&span=12&height=2.59807621135&nWeb=3&defaultProps=false&area=top-103.923_web-103.923_bot-103.923&eMod=top-20000_web-20000_bot-20000) to find internal loads._
 
-![steel virtual overall fbd](/assets/images/steel-virtual-overall.png)
+![steel virtual overall fbd](/portfolio/assets/images/steel-virtual-overall.png)
 
 | Member | Axial Load (unitless) | Member | Axial Load (unitless) |
 |----|----|----|----|
@@ -191,7 +191,7 @@ Since the deflection is so low, I anticipated that a truss made out of aluminum 
 
 For the aluminum truss, I repeated the same procedure, however I only calculated the deflection at E, because it is the largest there.
 
-![alum real overall fbd](/assets/images/alum-real-overall.png)
+![alum real overall fbd](/portfolio/assets/images/alum-real-overall.png)
 
 | Member | N (kN) | n (unitless) |
 |----|----|----|
@@ -236,7 +236,7 @@ Finally, I rechecked the deflection of the aluminum truss with the new cross-sec
 
 ## Final Design
 
-![final design](/assets/images/final-design.jpg)
+![final design](/portfolio/assets/images/final-design.jpg)
 
 My final truss design is a Warren truss with length 12 m, height 3√3/2 m, and a total weight 27.32 kg. It is composed of 15 aluminum alloy 1061-T6 members of length 3 m, with hollow square cross sections with outer length 57 mm and inner length 55 mm. When a distributed load equivalent to 15 kN is applied, the maximum vertical deflection is 11.93 mm at pin E, the greatest stress in a member is 10.25 kN*/224 mm<sup>2</sup> • 1000 N/kN = 45.76 MPa, and the factor of safety against yielding is 240 MPa/45.76 MPa = 5.24.
 
