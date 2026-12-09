@@ -3,13 +3,12 @@ layout: project
 title: Truss Design
 description: ENGRD2020 Portfolio Project
 technologies:
-  - 
-  - 
+  - Statics
+  - Truss Analysis
 featured: true   # change to true to always show this project on your home page
-image: /assets/images/function-graph.png
+image: /assets/images/warren-truss-initial-sketch.png
 imagealt: 
 ---
-
 ## Project Overview
 
 As part of my ENGRD 2020: Statics and Mechanics of Solids course, I was tasked with developing a suitable truss design to support a lightweight pedestrian bridge across a narrow gorge.
@@ -123,9 +122,9 @@ After selecting my truss configuration, I moved on to selecting my material and 
 | Aluminum Alloy 6061-T6 | 240 | 70 | 2710 | 108.253 | 0.00287792 |
 | Douglas Fir Timber (air dry) | 100 (T), 50(C)* | 13 | 470 | 519.6** | 0.00239572 |
 
-*Ultimate strength, no yield strength available
+*Ultimate strength, no yield strength available.
 
-**Calculated separately in tension and compression, took the larger required area
+**Calculated separately in tension and compression, took the larger required area.
 
 The structural steel and aluminum alloy have similar yield strengths and required cross-sectional areas. The tradeoff between them is that structural steel has a much higher Young's Modulus, so it will not deform as much, while the aluminum alloy is much lighter. The timber had a similar weight to the aluminum, but requires a larger area and has a much smaller Young's Modulus. I was concerned about whether or not a truss made of timber would remain within the 25 mm deflection limit, so I chose not to use it.
 
@@ -134,7 +133,7 @@ With my materials and areas chosen, I moved on to calculating and comparing the 
 ## Deflection Calculations & Material Comparison
 
 ### Steel Truss
-To calculate deflection, I used the Unit-Load Method (aka the Method of Virtual Work). I accounted for the weight of each member by multiplying the weight per unit length by 3 m, then splitting it equally between the members two pins.
+To calculate deflection, I used the Unit-Load Method (aka the Method of Virtual Work). I accounted for the weight of each member by multiplying the weight per unit length by 3 m, then splitting it equally between the members two pins. This meant that for each pin, there was an additional downward force with magnitude 0.012 kN • # members connected to that pin.
 
 First, I calculated the internal load in each member in the "real" truss.
 
@@ -217,21 +216,32 @@ Buckling is not a material failure, so it can occur at loads much less than the 
 
 As previously found, the maximum internal compressive load for a member in a truss made of aluminum is 8.737 kN. Using the equation for critical load in buckling, P<sub>cr</sub> = &pi;<sup>2</sup>EI/L<sup>2</sup> for pinned-pinned boundary conditions, E = 70 GPa, and L = 3m, I found that in order for the truss to not buckle, I > 113,816.9805 mm<sup>4</sup>. However, given the current cross-sectional area of 108.253 mm<sup>2</sup> it is impossible to create a cross section with a moment of intertia that high, without creating impossibly thin, hollow members.
 
-Instead, it is necessary to increase the cross-sectional area. To do this, I repeatedly defined hollow square cross-sections (which are good for buckling because they put material far from the center) of differnet sizes, keeping a thickness of 2-3 mm (a reasonable thickness for structural frames) and ensuring it still met the minimum area requirement of A = 108.253 mm<sup>2</sup>, until one achieved the minimum I value. While this does increase the weight of the overall truss, it does not risk decreasing the factor of safety or increasing the greatest vertical deflection (as area is inversely proportional to both stress and deflection).
+Instead, it is necessary to increase the cross-sectional area. To do this, I repeatedly defined hollow square cross-sections (which are good for buckling because they put material far from the center) of different sizes, keeping a thickness of at least 1 mm and ensuring it still met the minimum area requirement of A = 108.253 mm<sup>2</sup>, until one achieved the minimum I value (for a hollow square with outer radius a and inner radius b, I = (a<sup>4</sup> - b<sup>4</sup>)/12). While this does increase the weight of the overall truss, it does not risk decreasing the factor of safety (as area is inversely proportional stress). However, it could potentially increase the deflection, as it increases the weight and internal loads in the members.
 
 | Outer Length (mm) | Inner Length (mm) | Area (mm<sup>2</sup>) | I (mm<sup>4</sup>)
-|----|----|----|----|
-| 30 | 27 | 171 | 23,213.25 |
-| 40 | 37 | 231 | 57,153.25 |
-| 50 | 47 | 291 | 114,193.25 |
-| 49 | 46 | 285 | 107,278.75 |
-| 60 | 58 | 236 | 136,958.67 |
-| 57 | 55 | 224 | 117,114.67 |
-| 56 | 54 | 220 | 110,953.33 |
+|----|----|----|----:|
+| 30 | 27 | 171 | 23,213.25 ❌|
+| 40 | 37 | 231 | 57,153.25 ❌|
+| 50 | 47 | 291 | 114,193.25 ✅|
+| 49 | 46 | 285 | 107,278.75 ❌|
+| 60 | 58 | 236 | 136,958.67 ✅|
+| 57 | 55 | 224 | 117,114.67 ✅|
+| 56 | 54 | 220 | 110,953.33 ❌|
 
 The best cross-section I found, which minimizes area while meeting the area and moment of inertia requirements, was one with an outer side length of 57 mm , and an inner side length of 55 mm. With this new area, the new total mass of the truss is 224 mm<sup>2</sup> • 2710 kg/m<sup>3</sup> • (1 m/1000 mm)<sup>2</sup> • 3 m • 15 = 27.32 kg. While this is over double what it previously was, it is still better than the minimum weight of the steel truss of 36.76 kg.
 
+Finally, I rechecked the deflection of the aluminum truss with the new cross-sectional area using the same method as before to ensure it does not exceed the limit, and I got a maximum deflection at pin E of 11.93* mm, which is actually an improvement from the smaller area!
+
+*See last table of master document for calculation.
 
 ## Final Design
 
+![final design](/assets/images/final-design.jpg)
+
+My final truss design is a Warren truss with length 12 m, height 3√3/2 m, and a total weight 27.32 kg. It is composed of 15 aluminum alloy 1061-T6 members of length 3 m, with hollow square cross sections with outer length 57 mm and inner length 55 mm. When a distributed load equivalent to 15 kN is applied, the maximum vertical deflection is 11.93 mm at pin E, the greatest stress in a member is 10.25 kN*/224 mm<sup>2</sup> • 1000 N/kN = 45.76 MPa, and the factor of safety against yielding is 240 MPa/45.76 MPa = 5.24.
+
+*This is the greatest magnitude of internal loading of the larger area, see last table of master document.
+
 ## Appendix
+
+[Click to view master doc](/assets/Portfolio%20Problem%20Master%20Doc.pdf)
