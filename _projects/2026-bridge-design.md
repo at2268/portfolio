@@ -244,4 +244,4 @@ My final truss design is a Warren truss with length 12 m, height 3√3/2 m, and 
 
 ## Appendix
 
-[Click to view master doc](/assets/Portfolio%20Problem%20Master%20Doc.pdf)
+[Click to view master doc](https://drive.google.com/file/d/1QvsELzoSMJkOcnOswt1yVr7yRpr-y6O-/view?usp=sharing)
